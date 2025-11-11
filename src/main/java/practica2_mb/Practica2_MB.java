@@ -15,8 +15,9 @@ import org.apache.solr.client.solrj.SolrServerException;
 public class Practica2_MB {
 
     public static void main(String[] args) throws SolrServerException, IOException {
-        String file = "..\\corpus\\MED.QRY";
         System.out.println("Working dir: " + System.getProperty("user.dir"));
+        String file = "..\\corpus\\MED.QRY";
+        
         
         Parser parser = new Parser(file);
         

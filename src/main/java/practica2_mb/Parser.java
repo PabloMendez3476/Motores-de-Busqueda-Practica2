@@ -38,7 +38,7 @@ public class Parser {
     public void addCorpus() throws FileNotFoundException, IOException, SolrServerException{
         
         
-        int numQuery = 0;
+        int numQuery = 1;
         String line, queryResult = "";
         BufferedReader br = new BufferedReader(new FileReader(ruta));
         
@@ -50,7 +50,7 @@ public class Parser {
                 System.out.println(numQuery);
                 br.readLine();//.W
                 line = br.readLine();
-                line = line.replaceAll("[():-]", " ");
+                line = line.replaceAll("[():;.,-]", " ");
                 String words[] = line.trim().split("\\s+");
                 
                 queryResult += consulta.añade(words, numQuery);

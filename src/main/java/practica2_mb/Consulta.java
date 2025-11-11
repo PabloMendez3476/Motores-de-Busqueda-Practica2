@@ -41,7 +41,7 @@ public class Consulta {
         
         
         String q = "";
-        for(int i=0; i<5 && i<words.length; i++){
+        for(int i=0; i<words.length; i++){
             if(i==0)
                q += "Texto:" + words[i];
             else
@@ -51,7 +51,7 @@ public class Consulta {
         
         SolrQuery query = new SolrQuery(q);
         query.setFields("id","score");
-        query.setRows(20);
+        query.setRows(10);
         QueryResponse rsp = solr.query(query);
         SolrDocumentList results = rsp.getResults();
         //ConsuLta Q0 documento ranking score EQUIPOS
@@ -59,7 +59,7 @@ public class Consulta {
         System.out.println("num: " + results.size());
         for(int i=0; i<results.size();i++){
             SolrDocument doc = results.get(i);
-            consulta += idCon + " Q0 " + doc.getFieldValue("id").toString() + " " + doc.getFieldValue("score").toString() + " PM\n";
+            consulta += idCon + " Q0 " + doc.getFieldValue("id").toString() + " " + i+1  + " " +  doc.getFieldValue("score").toString() + " PM\n";
         }
         
         return consulta;
